@@ -10,7 +10,7 @@ ROOT_DIR = SERVER_DIR.parent
 class Settings(BaseSettings):
     APP_ENV: str = "development"
     MONGODB_URI: str = "mongodb://localhost:27017"
-    MONGODB_DB_NAME: str = "ssp_db"
+    MONGODB_DB_NAME: str = "ssdp2_sp"
     JWT_SECRET: str = "development-secret-key-32-chars-long-at-least"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:5173"
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_MB: int = 5
-    ADMIN_SIGNUP_KEY: str = "e52008c5810a5cced512419889ffb6cf3438741106849562"
+    ADMIN_SIGNUP_KEY: str = ""
+    ADMIN_BOOTSTRAP_EMAIL: str = ""
+    ADMIN_BOOTSTRAP_PASSWORD: str = ""
 
     model_config = SettingsConfigDict(
         env_file=[str(SERVER_DIR / ".env"), str(ROOT_DIR / ".env")],

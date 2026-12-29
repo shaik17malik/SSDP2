@@ -1,7 +1,6 @@
 import logging
 from typing import Optional
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
-from mongomock_motor import AsyncMongoMockClient
 
 from app.core.config import settings
 
@@ -57,13 +56,12 @@ async def connect_db() -> AsyncIOMotorDatabase:
         db_manager.client = client
         db_manager.db = client[settings.MONGODB_DB_NAME]
         db_manager.using_mock = False
-        logger.info("Connected to MongoDB at %s", settings.MONGODB_URI)
+        logger.info("Connected to MongoDB database %s", settings.MONGODB_DB_NAME)
     except Exception as exc:
-        logger.warning("MongoDB unavailable (%s); falling back to mongomock-motor.", exc)
-        mock_client = AsyncMongoMockClient()
-        db_manager.client = mock_client
-        db_manager.db = mock_client[settings.MONGODB_DB_NAME]
-        db_manager.using_mock = True
+        logger.exception("MongoDB connection failed.")
+        if settings.APP_ENV.lower() == "production":
+            raise RuntimeError("MongoDB connection failed; refusing to start with temporary storage.") from exc
+        raise
 
     await ensure_indexes(db_manager.db)
     return db_manager.db

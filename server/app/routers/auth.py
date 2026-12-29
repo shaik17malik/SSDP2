@@ -6,6 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.deps import bearer_scheme, get_current_user
 from app.core.errors import AppError
@@ -232,10 +233,9 @@ async def forgot_password(request: Request, body: ForgotPasswordRequest):
                 "created_at": datetime.now(timezone.utc),
             }
         )
-        logger.info("Password reset token generated for %s: %s", email, reset_token)
 
     payload = {"message": "If an account exists for that email, a password reset link has been issued."}
-    if reset_token:
+    if reset_token and settings.APP_ENV.lower() != "production":
         payload["dev_reset_token"] = reset_token
     return success_response(payload)
 

@@ -6,7 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import { extractErrorMessage } from "../../services/api";
 import RegisterPage from "./RegisterPage";
 
-const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
   const { login, logout } = useAuth();

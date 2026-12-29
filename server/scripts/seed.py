@@ -646,12 +646,29 @@ async def seed_database(force_if_empty: bool = True) -> None:
         password = settings.ADMIN_BOOTSTRAP_PASSWORD
         if email and password and len(password) >= 12:
             existing_admin = await db.users.find_one({"email": email})
-            if not existing_admin:
-                now = datetime.now(timezone.utc)
+            now = datetime.now(timezone.utc)
+            password_hash = await hash_password(password)
+            if existing_admin:
+                if existing_admin.get("role") != "admin":
+                    raise RuntimeError(
+                        "ADMIN_BOOTSTRAP_EMAIL belongs to a non-admin account. "
+                        "Set ADMIN_BOOTSTRAP_EMAIL to a dedicated admin email."
+                    )
+                # Keep the configured bootstrap credentials in sync with an
+                # existing admin account, including accounts created earlier.
+                await db.users.update_one(
+                    {"_id": existing_admin["_id"]},
+                    {"$set": {
+                        "password_hash": password_hash,
+                        "is_active": True,
+                        "updated_at": now,
+                    }},
+                )
+            else:
                 await db.users.insert_one({
                     "full_name": "Platform Administrator",
                     "email": email,
-                    "password_hash": await hash_password(password),
+                    "password_hash": password_hash,
                     "role": "admin",
                     "department": "Administration",
                     "is_active": True,

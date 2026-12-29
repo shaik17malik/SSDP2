@@ -26,7 +26,7 @@ const COURSE_OPTIONS = ["B.E", "B.Tech", "B.Com", "B.Sc"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function RegisterPage() {
+export default function RegisterPage({ embedded = false }) {
   const { register } = useAuth();
   const navigate = useNavigate();
 
@@ -310,18 +310,20 @@ export default function RegisterPage() {
   const labelCls = "mb-1.5 block text-xs font-semibold text-slate-900 dark:text-slate-200";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#f5f3ff] via-[#faf9ff] to-[#ede9fe] px-4 py-8 sm:px-6 dark:from-[#070b19] dark:via-[#0b1024] dark:to-[#111633]">
-      <div className="w-full max-w-3xl space-y-6">
+    <div className={embedded ? "w-full" : "flex min-h-screen items-center justify-center bg-gradient-to-br from-[#f5f3ff] via-[#faf9ff] to-[#ede9fe] px-4 py-8 sm:px-6 dark:from-[#070b19] dark:via-[#0b1024] dark:to-[#111633]"}>
+      <div className={embedded ? "w-full space-y-5" : "w-full max-w-3xl space-y-6"}>
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center justify-center" aria-label="SSDP Home">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/25">
-              <GraduationCap className="h-6 w-6" />
-            </div>
-          </Link>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1e1b4b] sm:text-3xl dark:text-white">
+          {!embedded && (
+            <Link to="/" className="inline-flex items-center justify-center" aria-label="SSDP Home">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/25">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+            </Link>
+          )}
+          <h1 className={`${embedded ? "text-left text-xl sm:text-2xl" : "mt-4 text-2xl sm:text-3xl"} font-extrabold tracking-tight text-[#1e1b4b] dark:text-white`}>
             Student Registration
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          <p className={`mt-1.5 text-sm text-slate-600 dark:text-slate-400 ${embedded ? "text-left" : ""}`}>
             Create your student account and start developing your skills.
           </p>
         </div>

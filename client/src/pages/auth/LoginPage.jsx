@@ -4,7 +4,6 @@ import toast from "react-hot-toast";
 import { Eye, EyeOff, Lock, Mail, GraduationCap, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { extractErrorMessage } from "../../services/api";
-import RegisterPage from "./RegisterPage";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -178,12 +177,13 @@ export default function LoginPage() {
           </form>
         </section>
 
-        <section id="student-registration" className="scroll-mt-6">
-          <RegisterPage embedded />
-        </section>
-
-        <p className="pb-2 text-center text-xs text-slate-500 dark:text-slate-400">
-          Student registration is available below the login form. Admin accounts are created by the platform administrator.
+        <p className="pb-2 text-center text-sm text-slate-600 dark:text-slate-400">
+          New student?{" "}
+          <Link to="/register" className="font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400">
+            Register here
+          </Link>
+          <span className="mx-2 text-slate-400">·</span>
+          Admin accounts are created by the platform administrator.
         </p>
       </div>
     </div>

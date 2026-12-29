@@ -17,9 +17,9 @@ The application is currently running live on localhost:
 
 ---
 
-## 👥 Seeded Demo Login Credentials
+## 👥 Local Development Demo Login Credentials
 
-The platform is seeded with pre-configured accounts representing each user role:
+The platform seeds these demo accounts only in development. Production deployments do not create public demo accounts. Configure `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD` on the backend to create the first administrator securely:
 
 | Role | Email Address | Password | Permissions & Capabilities |
 | :--- | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ The platform is seeded with pre-configured accounts representing each user role:
 ### Backend (`server/`)
 - **Framework:** FastAPI (Python 3.12, fully asynchronous) with Uvicorn
 - **Database Driver:** Motor (async MongoDB driver) with Pydantic v2 document models
-- **Database Resilience:** Connects to local MongoDB (`mongodb://localhost:27017`) or MongoDB Atlas. In development without a live local port 27017, seamlessly falls back to `mongomock-motor` with automatic auto-seeding.
+- **Database:** Connects to local MongoDB or MongoDB Atlas. Production startup fails if MongoDB is unavailable; it never switches to temporary in-memory storage.
 - **Security & Cryptography:** `bcrypt` (direct threadpooled execution) and `PyJWT`
 - **Rate Limiting:** SlowAPI limiter
 - **Reporting:** ReportLab (official PDF skill portfolio and certificates)

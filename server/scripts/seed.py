@@ -7,6 +7,7 @@ SERVER_DIR = Path(__file__).resolve().parents[1]
 if str(SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(SERVER_DIR))
 
+from app.core.config import settings  # noqa: E402
 from app.core.database import connect_db, get_db  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
 from scripts.curriculum_generator import build_all_42_modules  # noqa: E402
@@ -638,6 +639,26 @@ async def seed_database(force_if_empty: bool = True) -> None:
     db = get_db()
     await seed_institutes(db)
     await seed_curriculum_and_assessments(db)
+
+    if settings.APP_ENV.lower() == "production":
+        # Never create publicly known demo accounts in production.
+        email = settings.ADMIN_BOOTSTRAP_EMAIL.strip().lower()
+        password = settings.ADMIN_BOOTSTRAP_PASSWORD
+        if email and password and len(password) >= 12:
+            existing_admin = await db.users.find_one({"email": email})
+            if not existing_admin:
+                now = datetime.now(timezone.utc)
+                await db.users.insert_one({
+                    "full_name": "Platform Administrator",
+                    "email": email,
+                    "password_hash": await hash_password(password),
+                    "role": "admin",
+                    "department": "Administration",
+                    "is_active": True,
+                    "created_at": now,
+                    "updated_at": now,
+                })
+        return
 
     if force_if_empty and await db.users.count_documents({}) > 0:
         return
